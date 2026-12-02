@@ -329,7 +329,7 @@ button:active { transform: scale(0.98); }
 
     <div class="header-section">
       <h1>Age of Heroes – Official Rules</h1>
-      <div class="meta-info">Last Updated: May 26th, 2026 by Dianna</div>
+      <div class="meta-info">Last Updated: Oct 2, 2026 by dianna</div>
     </div>
 
     <!-- Search Bar -->
@@ -356,7 +356,7 @@ button:active { transform: scale(0.98); }
         <div class="rule-card moderate wide-card" data-tags="daily level limit progression ban strip overage cap">
           <div class="card-header"><h3>Rule 1 – Daily Level Limit</h3></div>
           <div class="card-body">
-            To maintain fair progression, all players must follow the daily level cap system. Exceeding the daily limit will result in severe scale-based punishments.
+            To maintain fair progression, all players must follow the daily level cap system. Exceeding the daily limit will result in punishment.
             <div class="limits-matrix-box">
               <div class="matrix-row"><span>Lv. 0–999</span><span class="val">999 / day</span></div>
               <div class="matrix-row"><span>Lv. 1000–1999</span><span class="val">120 / day</span></div>
@@ -368,7 +368,7 @@ button:active { transform: scale(0.98); }
               <div class="matrix-row"><span>Lv. 7000–7999</span><span class="val">54 / day</span></div>
               <div class="matrix-row"><span>Lv. 8000–8999</span><span class="val">46 / day</span></div>
               <div class="matrix-row"><span>Lv. 9000–9999</span><span class="val">40 / day</span></div>
-              <div class="matrix-row"><span>Lv. 10000–10500</span><span class="val">34 / day</span></div>
+              <div class="matrix-row"><span>Lv. 10000–10499</span><span class="val">34 / day</span></div>
               <div class="matrix-row"><span>Lv. 10500–10999</span><span class="val">30 / day</span></div>
               <div class="matrix-row"><span>Lv. 11000–11999</span><span class="val">26 / day</span></div>
               <div class="matrix-row"><span>Lv. 12000–12999</span><span class="val">23 / day</span></div>
@@ -383,22 +383,22 @@ button:active { transform: scale(0.98); }
             </div>
             <strong>Overage Penalty Scale:</strong>
             <ul>
-              <li><strong>1–5 levels over:</strong> Ban duration matching levels passed + levels removed.</li>
-              <li><strong>6–10 levels over:</strong> Ban = 2× levels passed + additional 2× levels removed.</li>
-              <li><strong>11–50 levels over:</strong> 25 to 45 day ban + 3× the level excess removed.</li>
-              <li><strong>51–100 levels over:</strong> 60 to 120 day ban + 4× removal off the amount exceeded.</li>
-              <li><strong>101–200 levels over:</strong> 120 to 180 day ban + 5× removal off the amount exceeded.</li>
-              <li><strong>201+ levels over:</strong> Permanent ban and automatic hard level reset to 0.</li>
+              <li><strong>1–5 levels over:</strong> Ban equal to levels passed + those levels removed (e.g., 4 over = 4-day ban + 4 levels removed).</li>
+              <li><strong>6–10 levels over:</strong> Ban = 2× levels passed + additional 2× removal of your level (e.g., 6 over = 12-day ban + 12 levels removed).</li>
+              <li><strong>11–50 levels over:</strong> 25–45 day ban + 3× the amount exceeded removed + spiked levels (e.g., 20 over = 25d ban + 60 levels + 20 spiked).</li>
+              <li><strong>51–100 levels over:</strong> 60–120 day ban + 4× removal off the amount exceeded + spiked levels (e.g., 51 over = 204 + 51 = 255 levels removed).</li>
+              <li><strong>101–200 levels over:</strong> 120–180 day ban + 5× removal off the amount exceeded + spiked levels (e.g., 101 over = 505 + 101 = 606 levels removed).</li>
+              <li><strong>201+ levels over:</strong> Permanent ban and automatic reset to level 0.</li>
             </ul>
           </div>
           <div class="punish-tag">Ban &amp; Level Stripping</div>
         </div>
 
-        <div class="rule-card severe" data-tags="exploit script modification cheat hack tool permanent ban macro allowed">
-          <div class="card-header"><h3>Rule 2 – Exploits &amp; Modifications</h3></div>
+        <div class="rule-card severe" data-tags="exploit script modification cheat hack tool permanent ban macro allowed auto-clicking">
+          <div class="card-header"><h3>Rule 2 – Exploiting &amp; Unauthorized Modifications</h3></div>
           <div class="card-body">
-            The use of exploits, scripts, or any unauthorized tools that modify core gameplay mechanics is strictly prohibited.<br><br>
-            <em>Note: Keyboard macros or simple input hardware automation (such as auto-clicking toolsets) are fully allowed.</em>
+            The use of exploits, scripts, or any unauthorized tools that modify gameplay is strictly prohibited.<br><br>
+            <em>Note: Macros or simple input automation (e.g., auto-clicking) are allowed.</em>
           </div>
           <div class="punish-tag">Permanent Ban</div>
         </div>
@@ -406,10 +406,10 @@ button:active { transform: scale(0.98); }
         <div class="rule-card severe" data-tags="teaming exploiter assist affiliated permanent ban 30 day">
           <div class="card-header"><h3>Rule 7 – Teaming with Exploiters</h3></div>
           <div class="card-body">
-            Teaming with or assisting exploiters is treated as exploiting. This includes being present inside servers affiliated with AoH Exploits.
+            Teaming with or assisting exploiters is treated as exploiting. This includes being in servers affiliated with AoH Exploits.
             <ul>
               <li><strong>First Offense:</strong> 30-day ban.</li>
-              <li><strong>Repeated Offense:</strong> Same permanent punishment as the primary exploiter.</li>
+              <li><strong>Repeated Offenses:</strong> Same punishment as the exploiter.</li>
             </ul>
           </div>
           <div class="punish-tag">30-Day / Perm Ban</div>
@@ -418,20 +418,18 @@ button:active { transform: scale(0.98); }
         <div class="rule-card moderate" data-tags="bug glitch abuse advantage unintended mechanics temporary permanent">
           <div class="card-header"><h3>Rule 11 – Bug / Glitch Abuse</h3></div>
           <div class="card-body">
-            Abusing unintended game bugs, map glitches, or broken scripts to gain a functional competitive advantage over other players is not allowed.
+            Abusing bugs, glitches, or unintended mechanics to gain an advantage in any way is not allowed.
           </div>
-          <div class="punish-tag">Temporary to Permanent</div>
+          <div class="punish-tag">Temporary / Perm Ban</div>
         </div>
 
-        <div class="rule-card info" data-tags="troll tank stats build allowed void combat public">
-          <div class="card-header"><h3>Rule 12 &amp; 13 – Troll &amp; Tank Stats</h3></div>
+        <div class="rule-card info" data-tags="troll stats build movement grief void allowed">
+          <div class="card-header"><h3>Rule 12 – Troll Stats</h3></div>
           <div class="card-body">
-            <ul>
-              <li><strong>Troll Stats:</strong> Allowed. However, using them to maliciously harm players (e.g., dragging or throwing players into the void) is completely forbidden.</li>
-              <li><strong>Tank Stats:</strong> Fully allowed as long as you are outside active player combat areas on public game servers.</li>
-            </ul>
+            Troll stats are builds with high movement stats that can be used to disrupt or grief other players.<br><br>
+            High movement stats alone are allowed. Using them to grief players—for example, dragging or throwing players into the void—is prohibited.
           </div>
-          <div class="punish-tag">Allowed Builds</div>
+          <div class="punish-tag">Temporary Ban</div>
         </div>
 
       </div>
@@ -443,13 +441,13 @@ button:active { transform: scale(0.98); }
       <div class="rules-grid">
 
         <div class="rule-card severe" data-tags="discrimination racism sexism homophobia ableism body shaming slur offensive behavior permanent ban">
-          <div class="card-header"><h3>Rule 3 – Discrimination &amp; Behavior</h3></div>
+          <div class="card-header"><h3>Rule 3 – Discrimination &amp; Offensive Behavior</h3></div>
           <div class="card-body">
-            Discrimination or offensive behavior is strictly prohibited in-game. This zero-tolerance policy covers:
+            Discrimination or offensive behavior is not allowed in-game. This includes, but is not limited to:
             <ul>
-              <li>Racism, Sexism, &amp; Homophobia</li>
+              <li>Racism, Homophobia, &amp; Sexism</li>
               <li>Ableism &amp; Body-shaming</li>
-              <li>The use of offensive slurs</li>
+              <li>Use of slurs</li>
             </ul>
           </div>
           <div class="punish-tag">Permanent Ban</div>
@@ -458,33 +456,38 @@ button:active { transform: scale(0.98); }
         <div class="rule-card severe" data-tags="death threat kys kill yourself self harm 90 day permanent ban">
           <div class="card-header"><h3>Rule 4 – Death Threats</h3></div>
           <div class="card-body">
-            Sending severe threats or encouraging community members to self-harm (including chat shorthand text variants such as "kys") is strictly forbidden.
+            Death threats (e.g., “kys”, “kill yourself”) are not allowed.
             <ul>
               <li><strong>First Offense:</strong> 90-day ban.</li>
-              <li><strong>Repeated Offense:</strong> Permanent account ban.</li>
+              <li><strong>Repeated Offense:</strong> Permanent ban.</li>
             </ul>
           </div>
           <div class="punish-tag">90-Day / Perm Ban</div>
         </div>
 
-        <div class="rule-card severe" data-tags="doxxing private information leak share personal permanent ban">
+        <div class="rule-card severe" data-tags="doxxing private information leak share personal permanent ban 30 day">
           <div class="card-header"><h3>Rule 5 – Doxxing</h3></div>
           <div class="card-body">
-            Sharing, publishing, or leaking private personal information regarding any community member or staff layer is prohibited.<br><br>
-            <em>Exception: Reposting information that is already fully public may result in a scaled 30-day ban.</em>
+            Sharing or leaking private information is strictly prohibited.<br><br>
+            <em>Exception: Reposting already public information may result in a 30-day ban depending on severity.</em>
           </div>
           <div class="punish-tag">Permanent Ban</div>
         </div>
 
-        <div class="rule-card info" data-tags="harassment admin developer voice chat mute ban audio noise disruptive">
-          <div class="card-header"><h3>Rule 14 &amp; 15 – Chat Management</h3></div>
+        <div class="rule-card severe" data-tags="harassment admin developer administrator ban">
+          <div class="card-header"><h3>Rule 13 – Administrator Harassment</h3></div>
           <div class="card-body">
-            <ul>
-              <li><strong>Admin Harassment:</strong> Harassing administrators, moderation teams, or game developers will result in a ban.</li>
-              <li><strong>Voice Chat:</strong> All conduct rules apply while using VC. Disruptive behavior, excessive noise loops, or audio abuse is forbidden.</li>
-            </ul>
+            Harassing administrators or developers is not allowed.
           </div>
-          <div class="punish-tag">Mute / Ban Hold</div>
+          <div class="punish-tag">Ban</div>
+        </div>
+
+        <div class="rule-card info" data-tags="voice chat vc mute ban audio noise disruptive">
+          <div class="card-header"><h3>Rule 14 – Voice Chat</h3></div>
+          <div class="card-body">
+            All rules apply while using voice chat. Disruptive behavior (e.g., excessive noise or audio abuse) is not allowed.
+          </div>
+          <div class="punish-tag">Mute / Ban</div>
         </div>
 
       </div>
@@ -494,6 +497,40 @@ button:active { transform: scale(0.98); }
     <div id="staff-group" class="category-group">
       <h2 class="section-title">Account &amp; Staff</h2>
       <div class="rules-grid">
+
+        <div class="rule-card severe" data-tags="false report lying fabricate fake proof mirror punishment ban">
+          <div class="card-header"><h3>Rule 6 – False Reporting / Lying to Staff</h3></div>
+          <div class="card-body">
+            Submitting false reports or providing misleading information to staff is not allowed.<br><br>
+            <strong>Punishment:</strong> Same consequence that you falsely reported for (e.g., falsely fabricating proof of someone exploiting will get you banned permanently for exploiting).
+          </div>
+          <div class="punish-tag">Mirror Punishment</div>
+        </div>
+
+        <div class="rule-card moderate" data-tags="account sharing responsibility owner sharing">
+          <div class="card-header"><h3>Rule 8 – Account Responsibility</h3></div>
+          <div class="card-body">
+            Account sharing is allowed. However, all activity performed on an account is the responsibility of the account owner.<br><br>
+            Claims such as <em>“someone else was using my account”</em> will not be accepted.
+          </div>
+          <div class="punish-tag">Applied to Account</div>
+        </div>
+
+        <div class="rule-card moderate" data-tags="joke exploiting brag confession violation temporary ban">
+          <div class="card-header"><h3>Rule 9 – Joking About Exploiting</h3></div>
+          <div class="card-body">
+            Joking about exploiting may be treated as a real violation.
+          </div>
+          <div class="punish-tag">Temporary Ban</div>
+        </div>
+
+        <div class="rule-card severe" data-tags="alt alternate account bypass ban permanent temporary">
+          <div class="card-header"><h3>Rule 10 – Alternate Accounts (Alts)</h3></div>
+          <div class="card-body">
+            Alternate accounts are allowed. However, using alternate accounts to <strong>bypass bans</strong> is not allowed.
+          </div>
+          <div class="punish-tag">Temp / Perm Ban</div>
+        </div>
 
         <div class="rule-card info" data-tags="level transfer alt account stacking own accounts main">
           <div class="card-header"><h3>Level Transfer Protocol</h3></div>
@@ -526,47 +563,31 @@ button:active { transform: scale(0.98); }
           <div class="punish-tag">Transfer Blocked</div>
         </div>
 
-        <div class="rule-card severe" data-tags="false report lying fabricate fake proof mirror punishment ban">
-          <div class="card-header"><h3>Rule 6 – False Reporting</h3></div>
+        <div class="rule-card info" data-tags="important notices severity administration reset">
+          <div class="card-header"><h3>Important Notices</h3></div>
           <div class="card-body">
-            Submitting fake reports or providing fabricated evidence to staff layers is not allowed. Violating this triggers the mirror rule.<br><br>
-            <em>Example: Fabricating proof of another player exploiting will get you banned permanently for exploiting.</em>
+            <ul>
+              <li>Punishments may be adjusted based on severity, repetition, or intent.</li>
+              <li>Administrators may take additional action in cases of abuse or attempts to bypass game systems.</li>
+              <li>Level resets may occur if levels are obtained through rule violations.</li>
+              <li>All actions are enforced on the account. You are responsible for all activity on your account.</li>
+              <li>Final decisions are made by the administration team.</li>
+            </ul>
           </div>
-          <div class="punish-tag">Mirror Punishment</div>
+          <div class="punish-tag">Admin Policy</div>
         </div>
 
-        <div class="rule-card moderate" data-tags="account sharing responsibility owner sharing appeal 90 days">
-          <div class="card-header"><h3>Rule 8 – Account Responsibility</h3></div>
+        <div class="rule-card info" data-tags="contact moderator discord prec banwanpan dianna precprecise tsvoid flwv appeal">
+          <div class="card-header"><h3>Contact Info &amp; Appeals</h3></div>
           <div class="card-body">
-            Account sharing is allowed, but all active profile behavior remains the responsibility of the account owner. Claims such as <em>"someone else used my account"</em> are rejected.<br><br>
-            Appeals are completely blocked until the 90-day appeal window passes.
+            For questions about the rules, to report a violation, or to appeal (minimum 90-day ban required), contact a moderator on Discord:
+            <ul>
+              <li><strong>Prec</strong> — Discord: <code>precprecise</code></li>
+              <li><strong>BanWanPan</strong> — Discord: <code>tsvoid</code></li>
+              <li><strong>Dianna</strong> — Discord: <code>flwv</code></li>
+            </ul>
           </div>
-          <div class="punish-tag">Owner Liable</div>
-        </div>
-
-        <div class="rule-card severe" data-tags="alt alternate account bypass ban permanent blacklist">
-          <div class="card-header"><h3>Rule 10 – Alternate Accounts (Alts)</h3></div>
-          <div class="card-body">
-            Alternate profiles are allowed. However, using alternate accounts to bypass active bans or punishments is completely illegal.
-          </div>
-          <div class="punish-tag">Profile Blacklist</div>
-        </div>
-
-        <div class="rule-card moderate" data-tags="joke exploiting brag confession violation temporary ban">
-          <div class="card-header"><h3>Rule 9 – Joking About Exploits</h3></div>
-          <div class="card-body">
-            Publicly joking, baiting, or bragging about exploiting can be treated as a real confession and a valid system violation.
-          </div>
-          <div class="punish-tag">Temporary Ban</div>
-        </div>
-
-        <div class="rule-card info" data-tags="appeal discord 90 days ban not guaranteed">
-          <div class="card-header"><h3>Official Appeals System</h3></div>
-          <div class="card-body">
-            Appeals are processed through the official Age of Heroes Discord server. Reviews are not guaranteed to clear.<br><br>
-            <strong>Crucial Limit:</strong> Appeals are only considered after you have been banned for a minimum of <strong>90 days</strong>.
-          </div>
-          <div class="punish-tag">Discord Only</div>
+          <div class="punish-tag">Discord Staff</div>
         </div>
 
       </div>
@@ -609,7 +630,6 @@ function filterCategory(catId) {
     });
   }
 
-  // Clear search when switching filter
   clearSearch();
 }
 
@@ -625,13 +645,11 @@ function runSearch() {
 
   clearBtn.style.display = query ? 'block' : 'none';
 
-  // Remove any existing highlights
   document.querySelectorAll('.search-highlight').forEach(el => {
     el.outerHTML = el.innerHTML;
   });
 
   if (!query) {
-    // Restore normal view — reset to whatever filter was active
     document.querySelectorAll('.rule-card').forEach(c => c.style.display = '');
     document.querySelectorAll('.category-group').forEach(g => {
       const activeBtn = document.querySelector('.select-btn.active');
@@ -647,7 +665,6 @@ function runSearch() {
     return;
   }
 
-  // While searching, show all groups and hide filter bar
   document.getElementById('filterBar').style.display = 'none';
   document.querySelectorAll('.select-btn').forEach(btn => btn.classList.remove('active'));
   document.querySelectorAll('.category-group').forEach(g => g.style.display = 'flex');
@@ -666,7 +683,6 @@ function runSearch() {
     if (matches) { totalVisible++; highlightTerms(card, terms); }
   });
 
-  // Hide empty groups
   document.querySelectorAll('.category-group').forEach(g => {
     const anyVisible = [...g.querySelectorAll('.rule-card')].some(c => c.style.display !== 'none');
     g.style.display = anyVisible ? 'flex' : 'none';
@@ -681,28 +697,3 @@ function highlightTerms(card, terms) {
   const header = card.querySelector('.card-header h3');
   highlightNode(header, terms);
 }
-
-function highlightNode(node, terms) {
-  if (!node) return;
-  let html = node.innerHTML;
-  terms.forEach(term => {
-    if (term.length < 2) return;
-    const regex = new RegExp(`(${escapeRegex(term)})`, 'gi');
-    html = html.replace(regex, '<mark class="search-highlight">$1</mark>');
-  });
-  node.innerHTML = html;
-}
-
-function escapeRegex(str) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function clearSearch() {
-  searchInput.value = '';
-  clearBtn.style.display = 'none';
-  runSearch();
-  document.getElementById('filterBar').style.display = 'flex';
-}
-</script>
-</body>
-</html>
