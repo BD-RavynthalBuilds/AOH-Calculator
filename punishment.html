@@ -279,7 +279,6 @@ button:active, .discord-btn:active { transform: scale(0.98); }
   opacity: 1;
 }
 
-/* Mobile: show tooltip above with max-width capped */
 @media (max-width: 600px) {
   .tooltip-bubble {
     width: 200px;
@@ -294,7 +293,6 @@ button:active, .discord-btn:active { transform: scale(0.98); }
   }
 }
 
-/* Severity badge colours on result value */
 .badge-safe    { color: #2a9d8f !important; }
 .badge-low     { color: #ffd166 !important; }
 .badge-medium  { color: #f4a261 !important; }
@@ -423,7 +421,7 @@ function getDailyLimit(level){
   if(level <= 7999)  return 54;
   if(level <= 8999)  return 46;
   if(level <= 9999)  return 40;
-  if(level <= 10500) return 34;
+  if(level <= 10499) return 34;
   if(level <= 10999) return 30;
   if(level <= 11999) return 26;
   if(level <= 12999) return 23;
