@@ -287,7 +287,6 @@ button:active {
   transform: scale(0.98);
 }
 
-
 @media (max-width: 600px) {
   .content-wrapper { padding: 20px 12px 40px; }
   h1 { font-size: 1.7rem; }
@@ -323,11 +322,11 @@ button:active {
 function getLevelFromURL() {
   const params = new URLSearchParams(window.location.search);
   const lvl = Number(params.get("level"));
-  return (lvl && lvl > 0) ? lvl : null;
+  return (lvl !== null && params.get("level") !== null && lvl >= 0) ? lvl : null;
 }
 
 let playerLevel = getLevelFromURL();
-if (!playerLevel) {
+if (playerLevel === null) {
   window.location.href = "index.html";
 }
 
