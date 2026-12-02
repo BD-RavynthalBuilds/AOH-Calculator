@@ -204,7 +204,6 @@ button:active, a.btn-link:active { transform: scale(0.98); }
 .icon-btn:hover { background: rgba(189,159,103,0.2); color: #e0d0b5; }
 .icon-btn.del:hover { background: rgba(224,85,85,0.15); border-color: rgba(224,85,85,0.4); color: #e05555; }
 
-/* Override conic aura for icon-btns (they're small inline buttons) */
 .icon-btn::before, .icon-btn::after { display: none !important; }
 .icon-btn span { display: inline !important; font-size: inherit !important; letter-spacing: inherit !important; text-transform: none !important; color: inherit !important; }
 
@@ -315,7 +314,6 @@ select option { background: #1a2226; color: #e0d0b5; }
   display: none;
 }
 
-/* Staff toggle link */
 .staff-toggle-wrap {
   text-align: center;
 }
@@ -331,7 +329,6 @@ select option { background: #1a2226; color: #e0d0b5; }
 }
 .staff-link:hover { color: rgba(189,159,103,0.6); }
 
-/* Success flash */
 .flash {
   background: rgba(42,157,143,0.15);
   border: 1px solid rgba(42,157,143,0.3);
@@ -342,7 +339,6 @@ select option { background: #1a2226; color: #e0d0b5; }
   display: none;
 }
 
-/* ─── Mobile ─── */
 @media (max-width: 600px) {
   h1 { font-size: 2rem; letter-spacing: 1px; }
   .btn-row { justify-content: center; }
@@ -445,15 +441,9 @@ select option { background: #1a2226; color: #e0d0b5; }
 </div>
 
 <script>
-/* ─────────────────────────────────────────────
-   CONFIG
-   Change STAFF_PASSWORD to whatever you want.
-   Entries are stored in localStorage keyed by STORAGE_KEY.
-───────────────────────────────────────────── */
 const STAFF_PASSWORD = "aoh-staff-2026";
-const STORAGE_KEY    = "aoh_changelog_entries";
+const STORAGE_KEY    = "aoh_changelog_entries_v2";
 
-/* ─── Data ─── */
 function loadEntries() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
   catch(e) { return []; }
@@ -463,7 +453,6 @@ function saveEntries(entries) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
 }
 
-/* ─── Tag helpers ─── */
 function tagClass(type) {
   return { rule:'tag-rule', update:'tag-update', notice:'tag-notice', patch:'tag-patch' }[type] || 'tag-update';
 }
@@ -471,7 +460,6 @@ function tagLabel(type) {
   return { rule:'Rule Change', update:'Game Update', notice:'Notice', patch:'Patch / Fix' }[type] || type;
 }
 
-/* ─── Render public feed ─── */
 function renderFeed() {
   const entries = loadEntries();
   const container = document.getElementById('feedContainer');
@@ -487,7 +475,6 @@ function renderFeed() {
   }
 
   emptyState.style.display = 'none';
-  // Newest first
   const sorted = [...entries].sort((a,b) => b.timestamp - a.timestamp);
 
   container.innerHTML = sorted.map(e => `
@@ -504,7 +491,6 @@ function renderFeed() {
   `).join('');
 }
 
-/* ─── Render manage list (staff only) ─── */
 function renderManage() {
   const entries = loadEntries();
   const list = document.getElementById('manageList');
@@ -531,7 +517,6 @@ function renderManage() {
   `).join('');
 }
 
-/* ─── Post ─── */
 function postEntry() {
   const title  = document.getElementById('entryTitle').value.trim();
   const body   = document.getElementById('entryBody').value.trim();
@@ -550,7 +535,6 @@ function postEntry() {
   });
   saveEntries(entries);
 
-  // Clear form
   document.getElementById('entryTitle').value  = '';
   document.getElementById('entryBody').value   = '';
 
@@ -562,7 +546,6 @@ function postEntry() {
   renderManage();
 }
 
-/* ─── Delete ─── */
 function deleteEntry(id) {
   if (!confirm('Delete this entry? This cannot be undone.')) return;
   const entries = loadEntries().filter(e => e.id !== id);
@@ -571,7 +554,6 @@ function deleteEntry(id) {
   renderManage();
 }
 
-/* ─── Auth ─── */
 let staffUnlocked = false;
 
 function toggleStaffSection() {
@@ -601,7 +583,6 @@ function logout() {
   document.getElementById('staffPassword').value = '';
 }
 
-/* ─── Helpers ─── */
 function escapeHtml(str) {
   const div = document.createElement('div');
   div.appendChild(document.createTextNode(str));
@@ -627,26 +608,49 @@ function goBack() {
   if (loadEntries().length > 0) return;
   const seed = [
     {
-      id: 'seed1',
-      title: 'Rules page updated — Rule 1 daily limits revised',
-      body: 'The level cap table has been reviewed and all tiers confirmed accurate for the current season. The level 10000–10500 bracket remains at 34/day.',
+      id: 'seed_nov30',
+      title: 'Upcoming Exploit Patch, Daily Limit Removal & 20k Level Cap',
+      body: `An internal update is scheduled for Saturday that patches most exploits.\n\n• Daily Level Limits Removed: The daily level cap system will be completely removed in this update.\n• Hard Level Cap (20,000): A hard level cap of 20,000 is being enforced.\n• Event Note: Admin abuse will take place sometime during the day.`,
       author: 'Dianna',
-      type: 'rule',
-      timestamp: Date.now() - 86400000 * 8
+      type: 'notice',
+      timestamp: new Date('2026-11-30T15:58:00').getTime()
     },
     {
-      id: 'seed2',
-      title: 'AOH Helper v2 launched — new punishment analyzer & planner',
-      body: 'The helper app has been fully redesigned. New features include the Punishment Impact Checker, Level Planner with CSV export, and an updated Rules viewer with category filters.',
+      id: 'seed_nov28',
+      title: 'Kill Streaks, Ranked & Arena Update Live',
+      body: `NEW: KILL STREAKS (Normal Servers)\n• Kill Streaks — Each consecutive kill grants +10% XP (up to 2x at 10 kills). Earn cash at 3, 5, 10, 15, and 25 kills, then every 10.\n• Streak Rewards — UAV at 5 kills (reveals enemies for 30s), AIR STRIKE at 10 kills (3 guided missiles dealing 1/3 max HP; disabled in Ranked), NUKE at 15 kills (10s to reach safe zone; 90s fallout).\n• Badges, Bounties ($200/kill on 5+ streaks, up to $10,000), Kill Feed & Popups.\n\nNEW: RANKED & ARENA\n• Ranked (Lv. 3,500+) — Separate ELO, K/D/A, Clan ELO, friendly fire, and 30s safe zone lock after attacking.\n• Arena — Duels, Trios, or Squads best-of-3 matches (record or ELO wager) across Desert Airbase, Prison Hill, and The Lair, plus LIVE spectating.\n\nNEW: CLANS & FEATURES\n• Find a Clan browser, Join Clanmates directly, Clan Inbox (7-day invite expiry), and Top Clans Hall near Motel.\n• Intro Cinematic, 9-step Tutorial (progresses to Lv. 100), AntiLog (leaving within 15s of attack transfers 75% Reputation), Camera Mode (P in safe zones), and XP Boost Display.\n\nIMPROVEMENTS & FIXES\n• XP boosts no longer expire while offline; Redesigned Upgrades & Settings; Telekinesis throw cooldown reduced (45s → 35s); BETA VERSION label removed.\n• Fixed private messages appearing public, webbing/punching while grabbed, storm visibility, Metal Skin energy refill bug, daily level caps after resetting, and mask teleportation.\n\nCODES (One-time per player)\n• UPDATEHYPE — 4x XP for 3 hours\n• MAINUPDATE — 3x Cash for 3 hours\n• KILLSTREAK — Double kill streak progression for 1 hour`,
       author: 'Dianna',
       type: 'update',
-      timestamp: Date.now() - 86400000 * 3
+      timestamp: new Date('2026-11-28T12:19:00').getTime()
+    },
+    {
+      id: 'seed_nov26',
+      title: 'Thanksgiving Event Codes',
+      body: `Two limited-time codes released ahead of Saturday's update (valid in new or Private servers):\n\n• THANKSGIVING4X — 4x XP for 6 hours\n• THANKYOUAOH — 2x Cash for 6 hours`,
+      author: 'Dianna',
+      type: 'notice',
+      timestamp: new Date('2026-11-26T15:43:00').getTime()
+    },
+    {
+      id: 'seed_nov15',
+      title: 'Clans + QOL Update Live',
+      body: `NEW\n• Clans & Clan Perks — Create clans with [TAG]s, overhead emblems, and roles. Clanmates take 20% less damage from each other and earn up to +50% bonus XP with 5+ active clanmates.\n• Clan Looks & Color Wheel Pass — Custom Roblox image emblems and custom trail/tag colors.\n• Player Info Page — Look up any player's level, reputation, title, kills, and clan.\n• Night City & Weather — Deep blue night, street lamps, thunderstorms, new titles up to 1M reputation, Store revamp with Codes box, Kill Sounds pass, and new intro/music.\n• LAND Mechanic — Press the on-screen key when thrown by telekinesis to land on your feet.\n\nIMPROVED & CHANGED\n• Fan-out menu button, mobile attack button & customizable HUD, Low Graphics mode, multiplicative XP boost stacking, and major performance/memory leak fixes.\n• Crater VFX on flight takeoff/landing and hard knockback kills; molten Laser Vision grooves; Wall Crawl merged into Web Swing; Metal Skin energy drain; Telekinesis throws restricted to last 2s of grab.\n\nFIXES & CODE\n• Fixed telekinesis throw/flight bugs, respawn animations, Super Speed trail, web audio spam, Metal Skin bugs, suit preview, and shutdown data saving.\n• Code: CLANS (3x XP for 3 hours, valid until Nov 29).`,
+      author: 'Dianna',
+      type: 'update',
+      timestamp: new Date('2026-11-15T12:00:00').getTime()
+    },
+    {
+      id: 'seed_oct2',
+      title: 'Official Rules & Daily Level Limits Updated',
+      body: 'Updated official rulebook and daily level cap brackets (Lv. 10000–10499 set to 34/day, Lv. 10500–10999 set to 30/day).',
+      author: 'Dianna',
+      type: 'rule',
+      timestamp: new Date('2026-10-02T12:00:00').getTime()
     }
   ];
   saveEntries(seed);
 })();
 
-/* ─── Init ─── */
 renderFeed();
 </script>
 </body>
