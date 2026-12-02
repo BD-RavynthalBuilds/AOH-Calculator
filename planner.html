@@ -65,7 +65,17 @@ h1 {
   font-weight: 400;
   letter-spacing: 2px;
   text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-  margin-bottom: 10px;
+  margin-bottom: 4px;
+}
+
+.cap-notice {
+  background: rgba(189, 159, 103, 0.12);
+  border: 1px solid rgba(189, 159, 103, 0.35);
+  color: #e0d0b5;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  letter-spacing: 0.4px;
 }
 
 label {
@@ -176,7 +186,6 @@ button:hover::after {
   background: rgba(189, 159, 103, 0.08);
 }
 
-/* Typography Color Transition Mapping */
 button span {
   display: block;
   position: relative;
@@ -216,7 +225,6 @@ button:active {
   background: #1a2226;
 }
 
-/* Scrollbar customizations */
 #planResultContainer::-webkit-scrollbar {
   width: 8px;
 }
@@ -302,6 +310,9 @@ a:hover {
 <div class="container">
   <div class="content">
     <h1>Level Planner</h1>
+    <div class="cap-notice" id="capNotice">
+      <strong>Patch Notice (Dec 2026):</strong> Hard level cap is <strong>20,000</strong>. Daily level limits are being removed in the Saturday patch.
+    </div>
     
     <div id="dateInputContainer">
       <label for="startDate">Starting Date:</label>
@@ -318,15 +329,19 @@ a:hover {
         <input type="number" id="days" placeholder="Days" value="10" style="width: 100px;">
       </div>
       <div>
-        <label>Stop at level (optional): </label>
-        <input type="number" id="benchmark" placeholder="e.g. 5000" style="width: 120px;">
+        <label>Stop at level (max 20000): </label>
+        <input type="number" id="benchmark" placeholder="e.g. 20000" max="20000" style="width: 130px;">
+      </div>
+      <div id="customPaceContainer" style="display:none;">
+        <label>Levels / day: </label>
+        <input type="number" id="customPace" placeholder="e.g. 100" value="100" min="1" style="width: 110px;">
       </div>
     </div>
     
     <div class="button-group">
-      <button onclick="planLevels()"><span>Generate Plan  </span></button>
-      <button onclick="downloadCSV()"><span>    Download CSV    </span></button>
-      <button onclick="importCSV()"><span>  Import CSV</span></button>
+      <button onclick="planLevels()"><span>Generate Plan</span></button>
+      <button onclick="downloadCSV()"><span>Download CSV</span></button>
+      <button onclick="importCSV()"><span>Import CSV</span></button>
     </div>
 
     <div id="planResultContainer">
@@ -336,20 +351,28 @@ a:hover {
     </div>
 
     <footer>
-  <button onclick="goBack()" class="back-btn"><span>Back</span></button>
-
-  <div class="footer-links">
-    <a href="credits.html">Credits &amp; License</a>
-    <a href="#" id="changelogLink">Changelog</a>
-  </div>
-</footer>
+      <button onclick="goBack()" class="back-btn"><span>Back</span></button>
+      <div class="footer-links">
+        <a href="credits.html">Credits &amp; License</a>
+        <a href="#" id="changelogLink">Changelog</a>
+      </div>
+    </footer>
   </div>
 </div>
 <script>
+// Toggle to `true` once the Saturday exploit patch removes daily level limits
+const DAILY_LIMITS_REMOVED = false;
+const HARD_LEVEL_CAP = 20000;
+
+if (DAILY_LIMITS_REMOVED) {
+  document.getElementById("customPaceContainer").style.display = "block";
+  document.getElementById("capNotice").innerHTML = "<strong>Active Rules:</strong> Daily level limits have been removed. Hard level cap is <strong>20,000</strong>.";
+}
+
 function getLevelFromURL() {
   const params = new URLSearchParams(window.location.search);
   const lvl = Number(params.get("level"));
-  return (lvl && lvl > 0) ? lvl : null;
+  return (lvl && lvl > 0) ? Math.min(lvl, HARD_LEVEL_CAP) : null;
 }
 
 let playerLevel = getLevelFromURL();
@@ -374,6 +397,11 @@ function xpForRange(start, end) {
 }
 
 function getDailyLimit(level) {
+    if (level >= HARD_LEVEL_CAP) return 0;
+    if (DAILY_LIMITS_REMOVED) {
+      const pace = Number(document.getElementById("customPace").value);
+      return (pace && pace > 0) ? pace : 100;
+    }
     if(level <= 999) return 999;
     if(level <= 1999) return 120;
     if(level <= 2999) return 88;
@@ -384,7 +412,7 @@ function getDailyLimit(level) {
     if(level <= 7999) return 54;
     if(level <= 8999) return 46;
     if(level <= 9999) return 40;
-    if(level <= 10500) return 34;
+    if(level <= 10499) return 34;
     if(level <= 10999) return 30;
     if(level <= 11999) return 26;
     if(level <= 12999) return 23;
@@ -395,7 +423,7 @@ function getDailyLimit(level) {
     if(level <= 17999) return 7;
     if(level <= 18999) return 4;
     if(level <= 19999) return 2;
-    return 1;
+    return 0;
 }
 
 function parseDateInput(input) {
@@ -434,7 +462,8 @@ function useToday(){
 
 function planLevels(){
     const days = Number(document.getElementById("days").value);
-    const benchmark = Number(document.getElementById("benchmark").value);
+    const rawBenchmark = Number(document.getElementById("benchmark").value);
+    const benchmark = rawBenchmark ? Math.min(rawBenchmark, HARD_LEVEL_CAP) : HARD_LEVEL_CAP;
     const dateInput = document.getElementById("startDate").value;
     const includeYear = document.getElementById("includeYear").checked;
 
@@ -451,15 +480,25 @@ function planLevels(){
       alert("Enter a valid number of days > 0.");
       return;
     }
+    if(playerLevel >= HARD_LEVEL_CAP){
+      alert("You are already at the 20,000 hard level cap!");
+      return;
+    }
 
     let lvl = playerLevel;
     let xpTotal = 0;
     tableData = [];
 
-    let html = `<table><tr><th>Day</th><th>Date</th><th>Start Level</th><th>Daily Limit</th><th>End Level</th><th>XP Gained</th><th>Total XP</th></tr>`;
+    const colHeader = DAILY_LIMITS_REMOVED ? "Target Gain" : "Daily Limit";
+    let html = `<table><tr><th>Day</th><th>Date</th><th>Start Level</th><th>${colHeader}</th><th>End Level</th><th>XP Gained</th><th>Total XP</th></tr>`;
     
     for(let i=1; i<=days; i++){
-        const daily = getDailyLimit(lvl);
+        if (lvl >= HARD_LEVEL_CAP) break;
+
+        let daily = getDailyLimit(lvl);
+        if (lvl + daily > HARD_LEVEL_CAP) {
+          daily = HARD_LEVEL_CAP - lvl;
+        }
         const start = lvl;
         const end = lvl + daily;
         const xpGained = xpForRange(start, end);
@@ -469,10 +508,10 @@ function planLevels(){
         currentDate.setDate(startDate.getDate() + i - 1);
         const dateStr = formatDate(currentDate, includeYear);
 
-        html += `<tr><td>${i}</td><td>${dateStr}</td><td>${start}</td><td>+${daily}</td><td>${end}</td><td>${Math.round(xpGained).toLocaleString()}</td><td>${Math.round(xpTotal).toLocaleString()}</td></tr>`;
+        html += `<tr><td>${i}</td><td>${dateStr}</td><td>${start}</td><td>+${daily}</td><td>${end}${end === HARD_LEVEL_CAP ? ' (MAX)' : ''}</td><td>${Math.round(xpGained).toLocaleString()}</td><td>${Math.round(xpTotal).toLocaleString()}</td></tr>`;
         tableData.push([i, dateStr, start, daily, end, Math.round(xpGained), Math.round(xpTotal)]);
         lvl = end;
-        if(benchmark && lvl >= benchmark) break;
+        if(lvl >= benchmark) break;
     }
     html += `</table>`;
     document.getElementById("planResult").innerHTML = html;
@@ -482,7 +521,7 @@ function planLevels(){
 
 function downloadCSV() {
     if(tableData.length === 0){ alert("Generate the plan first."); return; }
-    let csvContent = "data:text/csv;charset=utf-8,Day,Date,Start Level,Daily Limit,End Level,XP Gained,Total XP\n";
+    let csvContent = "data:text/csv;charset=utf-8,Day,Date,Start Level,Daily Gain,End Level,XP Gained,Total XP\n";
     tableData.forEach(row => { csvContent += row.join(",") + "\n"; });
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
@@ -504,7 +543,7 @@ function importCSV(){
             const text = evt.target.result;
             const lines = text.split("\n").slice(1); 
             tableData = [];
-            let html = `<table><tr><th>Day</th><th>Date</th><th>Start Level</th><th>Daily Limit</th><th>End Level</th><th>XP Gained</th><th>Total XP</th></tr>`;
+            let html = `<table><tr><th>Day</th><th>Date</th><th>Start Level</th><th>Daily Gain</th><th>End Level</th><th>XP Gained</th><th>Total XP</th></tr>`;
             for(let line of lines){
                 if(line.trim()==="") continue;
                 const [day, dateStr, start, daily, end, xpGained, xpTotal] = line.split(",");
